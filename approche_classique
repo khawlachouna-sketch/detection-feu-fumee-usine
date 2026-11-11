@@ -1,4 +1,1 @@
-import cv2
-import numpy as np
 
-print("Projet de détection de feu et de fumée")
