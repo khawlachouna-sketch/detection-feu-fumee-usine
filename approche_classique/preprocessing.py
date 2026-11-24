@@ -1,107 +1,48 @@
-
 import cv2
 import matplotlib.pyplot as plt
 from pathlib import Path
 
+# 1. Selectionner une image du dataset
+dossier = Path("datasets/D-Fire/train/images")
+images = sorted(dossier.glob("*.jpg"))
 
-# 1. Charger une image
-def charger_image(chemin):
+if not images:
+    raise FileNotFoundError("Aucune image trouvee")
 
-    img = cv2.imread(str(chemin))
+chemin = images[0]
 
-    if img is None:
-        raise FileNotFoundError("Image introuvable")
+# 2. Charger l'image
+img = cv2.imread(str(chemin))
 
-    print("Dimensions :", img.shape)
-    print("Type :", img.dtype)
+if img is None:
+    raise FileNotFoundError("Image introuvable")
 
-    return img
+# 3. Inspecter l'image
+print("Image :", chemin.name)
+print("Dimensions :", img.shape)
+print("Type :", img.dtype)
 
+# 4. Conversion des espaces de couleurs
+img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+gris = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
-# 2. Prétraiter l'image
-def pretraiter_image(img):
+# 5. Filtrage gaussien
+flou = cv2.GaussianBlur(gris, (5, 5), 0)
 
-    # Conversion BGR vers RGB
-    img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+# 6. Affichage des resultats
+fig, ax = plt.subplots(1, 3, figsize=(15, 4))
 
-    # Redimensionnement de l'image
-    hauteur, largeur = img.shape[:2]
+ax[0].imshow(img_rgb)
+ax[0].set_title("Image originale RGB")
 
-    nouvelle_largeur = 640
-    nouvelle_hauteur = int(hauteur * nouvelle_largeur / largeur)
+ax[1].imshow(gris, cmap="gray", vmin=0, vmax=255)
+ax[1].set_title("Niveaux de gris")
 
-    img_resize = cv2.resize(
-        img_rgb, (nouvelle_largeur, nouvelle_hauteur)
-    )
+ax[2].imshow(flou, cmap="gray", vmin=0, vmax=255)
+ax[2].set_title("Filtre gaussien")
 
-    # Conversion en niveaux de gris
-    img_gris = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+for a in ax:
+    a.axis("off")
 
-    # Filtre gaussien
-    img_filtre = cv2.GaussianBlur(img_gris, (5, 5), 0)
-
-    return img_rgb, img_resize, img_gris, img_filtre
-
-
-# 3. Afficher les résultats
-def afficher_resultats(img_rgb, img_resize, img_gris, img_filtre):
-
-    # Une ligne avec quatre cases
-    fig, ax = plt.subplots(1, 4, figsize=(16, 4))
-
-    ax[0].imshow(img_rgb)
-    ax[0].set_title("Image originale RGB")
-
-    ax[1].imshow(img_resize)
-    ax[1].set_title("Image redimensionnee")
-
-    ax[2].imshow(img_gris, cmap="gray", vmin=0, vmax=255)
-    ax[2].set_title("Niveaux de gris")
-
-    ax[3].imshow(img_filtre, cmap="gray", vmin=0, vmax=255)
-    ax[3].set_title("Filtre gaussien")
-
-    for a in ax:
-        a.axis("off")
-
-    plt.tight_layout()
-    plt.show()
-
-
-# 4. Programme principal
-def main():
-
-    # Dossier principal du projet
-    projet = Path(__file__).resolve().parent.parent
-
-    # Dossier des images D-Fire
-    dossier = projet / "datasets" / "D-Fire" / "train" / "images"
-
-    if not dossier.is_dir():
-        raise FileNotFoundError(f"Dossier introuvable : {dossier}")
-
-    # Chercher les images
-    images = sorted(
-        p for p in dossier.iterdir()
-        if p.suffix.lower() in [".jpg", ".jpeg", ".png"]
-    )
-
-    if not images:
-        raise FileNotFoundError("Aucune image trouvée")
-
-    # Choisir la première image
-    chemin = images[0]
-    print("Image choisie :", chemin.name)
-
-    # Charger l'image
-    img = charger_image(chemin)
-
-    # Prétraiter l'image
-    img_rgb, img_resize, img_gris, img_filtre = pretraiter_image(img)
-
-    # Afficher les résultats
-    afficher_resultats(img_rgb, img_resize, img_gris, img_filtre)
-
-
-if __name__ == "__main__":
-    main()
+plt.tight_layout()
+plt.show()
