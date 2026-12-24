@@ -1,8 +1,10 @@
+
 import cv2
 import numpy as np
 from pathlib import Path
-# 1. Chargement de la video
-chemin = Path("datasets/videos_test/Fumee_reel/Fumee_reel/fumee1.mp4")
+# 1. Chargement de la video (CORRECTION)
+projet = Path(__file__).resolve().parent.parent
+chemin = projet / "datasets/videos_test/Fumee_reel/Fumee_reel/fumee1.mp4"
 cap = cv2.VideoCapture(str(chemin))
 if not cap.isOpened():
     raise FileNotFoundError(f"Video introuvable : {chemin}")
@@ -72,10 +74,10 @@ while True:
         variation_precedente = variation.copy()
     precedente = flou.copy()
     # 16. Affichage des resultats
-    cv2.imshow("Video originale", cv2.resize(img, (400, 200)))
-    cv2.imshow("Masque du mouvement", cv2.resize(masque, (400, 200)))
-    cv2.imshow("Zones mobiles", cv2.resize(resultat, (400, 200)))
-    cv2.imshow("Masque du scintillement", cv2.resize(masque_scintillement, (400, 200)))
+    cv2.imshow("Video originale", cv2.resize(img, (640, 360)))
+    cv2.imshow("Masque du mouvement", cv2.resize(masque, (640, 360)))
+    cv2.imshow("Zones mobiles", cv2.resize(resultat, (640, 360)))
+    cv2.imshow("Masque du scintillement", cv2.resize(masque_scintillement, (640, 360)))
     if cv2.waitKey(30) & 0xFF == ord("q"):
         break
 # 17. Liberation des ressources
