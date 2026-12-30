@@ -9,10 +9,11 @@ from approche_yolo.detection_yolo import detecter_yolo
 from modules_communs.filtrage_temporel import calculer_seuil,filtrer
 from modules_communs.alarme import gerer_alarme
 # 2. Chargement de la video
-dossier = projet/"datasets/videos_test/Feu_reel"
-video = next(dossier.rglob("feu1.mp4"),None)
+# 2. Chargement de la video
+dossier = projet/"datasets/videos_test/vapeur"
+video = next(dossier.rglob("vapeur3.mp4.mp4"),None)
 if video is None:
-    raise FileNotFoundError("Video feu1.mp4 introuvable")
+    raise FileNotFoundError("Video vapeur3.mp4 introuvable")
 cap = cv2.VideoCapture(str(video))
 if not cap.isOpened():
     raise IOError(f"Video illisible : {video}")
@@ -73,7 +74,7 @@ while True:
     # 13. Alarme et capture
     nom_capture = f"fusion_{video.stem}_{numero_image}"
     chemin_capture = dossier_captures/f"{nom_capture}.jpg"
-    if (feu_confirme and fumee_confirmee) and not alarme_precedente:
+    if (feu_confirme or fumee_confirmee) and not alarme_precedente:
         indice = 1
         while chemin_capture.exists():
             chemin_capture = dossier_captures/f"{nom_capture}_{indice}.jpg"

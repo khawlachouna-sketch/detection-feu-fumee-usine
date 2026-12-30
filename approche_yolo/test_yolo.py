@@ -8,10 +8,10 @@ from approche_yolo.detection_yolo import detecter_yolo
 from modules_communs.filtrage_temporel import calculer_seuil,filtrer
 from modules_communs.alarme import gerer_alarme
 # 2. Chemin de la video
-dossier = projet/"datasets/videos_test/Feu_reel"
-video = next(dossier.rglob("feu1.mp4"),None)
+dossier = projet/"datasets/videos_test/vapeur"
+video = next(dossier.rglob("vapeur4.mp4.mp4"),None)
 if video is None:
-    raise FileNotFoundError("Video feu1.mp4 introuvable")
+    raise FileNotFoundError("Video vapeur4.mp4.mp4 introuvable")
 print("Video trouvee :",video)
 # 3. Ouverture de la video
 cap = cv2.VideoCapture(str(video))

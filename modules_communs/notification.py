@@ -65,8 +65,8 @@ def envoyer_notification(type_danger,chemin_capture):
         print("Erreur de notification :",erreur)
         return False
 # 7. Verification des parametres
+# 7. Verification des parametres
 if __name__ == "__main__":
     print("GMAIL_EXPEDITEUR :",bool(recuperer_parametre("GMAIL_EXPEDITEUR")))
-    print("GMAIL_DESTINATAIRE :",recuperer_parametre("GMAIL_DESTINATAIRE"))
-    print("GMAIL_MOT_DE_PASSE :",bool(recuperer_parametr
-    e("GMAIL_MOT_DE_PASSE")))
+    print("GMAIL_DESTINATAIRE :",bool(recuperer_parametre("GMAIL_DESTINATAIRE")))
+    print("GMAIL_MOT_DE_PASSE :",bool(recuperer_parametre("GMAIL_MOT_DE_PASSE")))

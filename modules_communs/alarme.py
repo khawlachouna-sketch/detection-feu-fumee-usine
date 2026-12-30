@@ -7,10 +7,15 @@ sys.path.insert(0,str(projet))
 from modules_communs.notification import envoyer_notification
 # 1. Gestion de l'alarme
 def gerer_alarme(resultat,feu_confirme,fumee_confirmee,alarme_precedente,chemin_capture):
-    alarme = feu_confirme and fumee_confirmee
+    alarme = feu_confirme or fumee_confirmee
     if alarme:
         # 2. Identification du danger
-        type_danger = "FEU ET FUMEE"
+        if feu_confirme and fumee_confirmee:
+            type_danger = "FEU ET FUMEE"
+        elif feu_confirme:
+            type_danger = "FEU"
+        else:
+            type_danger = "FUMEE"
         message = "ALERTE : "+type_danger
         # 3. Affichage de l'alarme
         cv2.putText(resultat,message,(30,resultat.shape[0]-30),cv2.FONT_HERSHEY_SIMPLEX,3,(0,0,255),6)

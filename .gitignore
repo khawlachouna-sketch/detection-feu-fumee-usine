@@ -226,4 +226,7 @@ datasets/videos_test/
 
 # Modeles YOLO entraines
 *.pt
+!approche_yolo/best.pt
 *.onnx
+# Captures automatiques des evenements
+captures_evenements/

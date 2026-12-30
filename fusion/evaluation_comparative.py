@@ -11,9 +11,12 @@ from modules_communs.filtrage_temporel import calculer_seuil, filtrer
 
 APPROCHES = ["Classique", "YOLO", "Fusion"]
 CATEGORIES = {"Feu_reel": 1, "Fumee_reel": 1, "Reflets": 0, "vapeur": 0, "Lumières orange": 0}
+
+LIMITE = None
 LIMITE = 1
+
 DUREE_CONFIRMATION = 0.5
-APPARITIONS = {"feu1.mp4": None, "fumee1.mp4": None}
+APPARITIONS = {"feu1.mp4": 0.0, "fumee1.mp4": 0.0}
 
 
 def arrondi(valeur, defaut="Non defini"):
@@ -76,7 +79,7 @@ def evaluer(chemin, reel):
             debut = perf_counter()
             e["feu"], feu_ok = filtrer(feu, e["feu"], seuil)
             e["fumee"], fumee_ok = filtrer(fumee, e["fumee"], seuil)
-            alarme = feu_ok and fumee_ok
+            alarme = feu_ok or fumee_ok
             e["temps"] += temps + perf_counter() - debut
             if alarme and not e["active"]:
                 e["nombre"] += 1
